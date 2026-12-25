@@ -1,0 +1,149 @@
+name: Munich Open Data Scraper Action
+description: Fetch Munich Open Data catalog datasets in CI, filter by tag or organization, and gate on expected names.
+author: benthepythondev
+branding:
+  icon: database
+  color: blue
+inputs:
+  apify_token:
+    description: Apify API token with permission to run Actors. Store it as a repository secret.
+    required: true
+  query:
+    description: Optional case-insensitive filter applied by the Actor to returned dataset names, titles, notes and ids.
+    required: false
+    default: ""
+  max_results:
+    description: Maximum dataset rows requested from the Actor, 1 to 1000. Each row is charged as one result.
+    required: false
+    default: "3"
+  tags:
+    description: Optional comma-separated tag filter such as Abfall or "Digitaler Zwilling München". Exact case-insensitive match on the first tag name.
+    required: false
+    default: ""
+  organizations:
+    description: Optional comma-separated organization filter such as referat-fuer-klima-und-umweltschutz. Matches the organization name or title.
+    required: false
+    default: ""
+  expect_names:
+    description: Optional comma-separated CKAN dataset names such as abfall_kompost_opendata that must appear in the returned rows.
+    required: false
+    default: ""
+  fail_on_missing:
+    description: Set true to exit 1 when any expected dataset name is missing. Requires expect_names.
+    required: false
+    default: "false"
+  only_new:
+    description: Set true to skip datasets already recorded by id in state_file within state_days across runs.
+    required: false
+    default: "false"
+  state_file:
+    description: JSON state file path for cross-run dataset dedupe. Leave empty to skip cross-run state.
+    required: false
+    default: munich-open-data-state.json
+  state_days:
+    description: Days a seen dataset id stays in state_file before it may be saved as new again, 1 to 3650.
+    required: false
+    default: "30"
+  output_path:
+    description: File path for the JSON array of normalized dataset rows.
+    required: false
+    default: munich-open-data.json
+  csv_path:
+    description: File path for the flat dataset CSV. Leave empty to skip the CSV file.
+    required: false
+    default: munich-open-data.csv
+  digest_path:
+    description: File path for the plain-text digest. Leave empty to skip the digest file.
+    required: false
+    default: munich-open-data-digest.txt
+  fail_on_empty:
+    description: Set true to exit 1 when no datasets are saved after cross-run dedupe.
+    required: false
+    default: "false"
+  timeout_seconds:
+    description: HTTP timeout per Actor run, 1 to 300 seconds.
+    required: false
+    default: "120"
+outputs:
+  count:
+    description: Dataset rows saved after cross-run dedupe.
+    value: ${{ steps.run.outputs.count }}
+  matched:
+    description: Unique dataset rows returned by the Actor before cross-run dedupe.
+    value: ${{ steps.run.outputs.matched }}
+  returned:
+    description: Raw rows returned by the Actor before normalization, filtering and dedupe.
+    value: ${{ steps.run.outputs.returned }}
+  subject:
+    description: One-line subject summary for Slack or email.
+    value: ${{ steps.run.outputs.subject }}
+  digest:
+    description: Plain-text digest of saved datasets with the Actor link and license notice.
+    value: ${{ steps.run.outputs.digest }}
+  output_path:
+    description: Path of the written JSON file.
+    value: ${{ steps.run.outputs.output_path }}
+  csv_path:
+    description: Path of the written CSV file.
+    value: ${{ steps.run.outputs.csv_path }}
+  digest_path:
+    description: Path of the written digest file.
+    value: ${{ steps.run.outputs.digest_path }}
+  state_path:
+    description: Path of the written dedupe state file.
+    value: ${{ steps.run.outputs.state_path }}
+  query:
+    description: Optional query filter that was sent to the Actor.
+    value: ${{ steps.run.outputs.query }}
+  names:
+    description: Comma-separated CKAN dataset names saved.
+    value: ${{ steps.run.outputs.names }}
+  ids:
+    description: Comma-separated dataset ids saved.
+    value: ${{ steps.run.outputs.ids }}
+  tags:
+    description: Comma-separated first tag names of the saved datasets.
+    value: ${{ steps.run.outputs.tags }}
+  expected_names:
+    description: Normalized list of expected dataset names from the expect_names input, empty when none was configured.
+    value: ${{ steps.run.outputs.expected_names }}
+  missing_names:
+    description: Comma-separated expected dataset names that were not found in the Actor response.
+    value: ${{ steps.run.outputs.missing_names }}
+  expect_ok:
+    description: True when every expected dataset name is present, or when no expected names were configured.
+    value: ${{ steps.run.outputs.expect_ok }}
+  gate_ok:
+    description: True when at least one dataset came back and every expected dataset name is present.
+    value: ${{ steps.run.outputs.gate_ok }}
+  gate_reason:
+    description: Short explanation of the expectation gate result.
+    value: ${{ steps.run.outputs.gate_reason }}
+  attribution:
+    description: Data source line with the live Apify Actor URL.
+    value: ${{ steps.run.outputs.attribution }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify_token }}
+        MUNICH_QUERY: ${{ inputs.query }}
+        MUNICH_MAX_RESULTS: ${{ inputs.max_results }}
+        MUNICH_TAGS: ${{ inputs.tags }}
+        MUNICH_ORGANIZATIONS: ${{ inputs.organizations }}
+        MUNICH_EXPECT_NAMES: ${{ inputs.expect_names }}
+        MUNICH_FAIL_ON_MISSING: ${{ inputs.fail_on_missing }}
+        MUNICH_ONLY_NEW: ${{ inputs.only_new }}
+        MUNICH_STATE_DAYS: ${{ inputs.state_days }}
+        MUNICH_STATE_FILE: ${{ inputs.state_file }}
+        MUNICH_OUTPUT_PATH: ${{ inputs.output_path }}
+        MUNICH_CSV_PATH: ${{ inputs.csv_path }}
+        MUNICH_DIGEST_PATH: ${{ inputs.digest_path }}
+        MUNICH_FAIL_ON_EMPTY: ${{ inputs.fail_on_empty }}
+        MUNICH_TIMEOUT: ${{ inputs.timeout_seconds }}
+      run: |
+        python3 "${{ github.action_path }}/scripts/run_munich_open_data.py" \
+          --github-output "$GITHUB_OUTPUT" \
+          --github-summary "$GITHUB_STEP_SUMMARY"

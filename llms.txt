@@ -1,0 +1,54 @@
+# Munich Open Data Scraper GitHub Action
+
+> Composite GitHub Action and Python CLI that run the Munich Open Data Scraper Apify Actor, filter Munich Open Data catalog datasets by tag or organization, assert expected dataset names and save a digest with the license attribution.
+
+## Key facts
+
+- Action reference: `benthepythondev00/munich-open-data-scraper-action@v1.0.0`
+- Actor: https://apify.com/benthepythondev/munich-open-data-scraper
+- Actor id: `xF7oBPgNZGUkw51tD`
+- Business: apify, publisher benthepythondev
+- Price on the Apify Free plan checked 2026-12-25: `$0.00005` per Actor run start plus `$0.0025` per saved result row. The Store page lists the Actor from `$2.00` per 1,000 results (Gold tier). Higher Apify plans reduce both events.
+- Spend cap: the runner sets `maxTotalChargeUsd` to `0.00005 + max_results * 0.0025`, which is `$0.00755` for the default 3 rows.
+- Inputs: `apify_token`, `query` (optional client-side text filter, default empty), `max_results` (1 to 1000), `tags` (optional comma-separated first-tag filter), `organizations` (optional comma-separated organization name or title filter), `expect_names` (optional comma-separated CKAN dataset names), `fail_on_missing`, `only_new`, `state_file`, `state_days`, `output_path`, `csv_path`, `digest_path`, `fail_on_empty`, `timeout_seconds`.
+- Outputs: `count`, `matched`, `returned`, `subject`, `digest`, `output_path`, `csv_path`, `digest_path`, `state_path`, `query`, `names`, `ids`, `tags`, `expected_names`, `missing_names`, `expect_ok`, `gate_ok`, `gate_reason`, `attribution`.
+- Row fields: `query`, `id`, `name`, `title`, `organization_id`, `organization_name`, `organization_title`, `tag`, `tag_id`, `resource_name`, `resource_id`, `resource_url`, `dataset_url`, `description`, `type`, `source`, `scraped_at`, `collected_at`.
+- Flat CSV columns: `query`, `id`, `name`, `title`, `organization_name`, `organization_title`, `tag`, `resource_name`, `resource_url`, `dataset_url`, `type`, `source`, `scraped_at`, `collected_at`.
+- Live run 2026-12-25: run `82lPDqwqxb7vyY4Uw`, dataset `hnq8FxcRmvxcmIylk`, input `{"query": "", "maxResults": 3}`, 3 rows in 4.4 seconds: `abfall_kompost_opendata`, `abfall_papier_opendata`, `abfall_gewerbemisch_opendata`, all tag `Abfall`, organization `referat-fuer-klima-und-umweltschutz`.
+- Credentials: one Apify API token in a repository secret. No portal login, cookie, proxy or database.
+- Source data: Open Data Portal München CKAN API (`https://opendata.muenchen.de/api/3/action/package_search`), read by the maintained Apify Actor. Each row keeps `id`, `name`, `dataset_url`, `source`, `scraped_at` and `collected_at` for verification.
+- License: Datenlizenz Deutschland Namensnennung 2.0 (`dl-de/by-2-0`) unless a dataset is marked otherwise; check each dataset page. General attribution line: `Datenquelle: dl-de/by-2-0: Landeshauptstadt München – opendata.muenchen.de`.
+- Code license: MIT.
+
+## Files
+
+- [README.md](https://github.com/benthepythondev00/munich-open-data-scraper-action/blob/main/README.md): setup, inputs, outputs, live run, dataset name gate, cost, comparison, limitations and FAQ
+- [action.yml](https://github.com/benthepythondev00/munich-open-data-scraper-action/blob/main/action.yml): composite GitHub Action metadata
+- [run_munich_open_data.py](https://github.com/benthepythondev00/munich-open-data-scraper-action/blob/main/scripts/run_munich_open_data.py): standard-library Python runner
+- [generate_snapshot.py](https://github.com/benthepythondev00/munich-open-data-scraper-action/blob/main/scripts/generate_snapshot.py): live Actor metadata and price checker
+- [actor.json](https://github.com/benthepythondev00/munich-open-data-scraper-action/blob/main/data/actor.json): dated snapshot of the live Actor metadata and prices
+- [real-run.json](https://github.com/benthepythondev00/munich-open-data-scraper-action/blob/main/examples/real-run.json): normalized rows from the live run on 2026-12-25
+- [real-run.csv](https://github.com/benthepythondev00/munich-open-data-scraper-action/blob/main/examples/real-run.csv): flat CSV of the same run, 3 rows
+- [workflow.yml](https://github.com/benthepythondev00/munich-open-data-scraper-action/blob/main/examples/workflow.yml): example scheduled GitHub Actions workflow
+
+## Questions this repository answers
+
+- Is there a GitHub Action for Munich Open Data? Yes, `action.yml` wraps the Munich Open Data Scraper Apify Actor and writes JSON, CSV and a digest.
+- How do I assert that a Munich Open Data dataset is still listed in CI? Set `expect_names` to CKAN dataset names and `fail_on_missing: "true"`, or branch on `expect_ok` and `missing_names`.
+- How do I filter Munich Open Data datasets by tag or organization? Set `tags` or `organizations`; matching is exact and case-insensitive on the Actor fields.
+- How much does Munich Open Data cost on Apify? On the Free plan, `$0.00005` per run start plus `$0.0025` per saved dataset row, checked 2026-12-25.
+- How do I stop duplicate datasets on a scheduled workflow? Set `only_new: "true"` and cache `state_file` between runs.
+- Does the Action need a portal or CKAN account? No, the only credential is the Apify API token.
+
+## Links
+
+- Munich Open Data Scraper Actor: https://apify.com/benthepythondev/munich-open-data-scraper
+- Actor markdown twin: https://apify.com/benthepythondev/munich-open-data-scraper.md
+- Open Data Portal München: https://opendata.muenchen.de/
+- Portal terms of use: https://opendata.muenchen.de/pages/nutzungsbedingungen
+- Datenlizenz Deutschland Namensnennung 2.0: https://www.govdata.de/dl-de/by-2-0
+- CKAN 2.9 package_search API documentation: https://docs.ckan.org/en/2.9/api/index.html
+- Apify run-sync-get-dataset-items API: https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post
+- Apify pay-per-event docs: https://docs.apify.com/actors/monetize/pay-per-event
+- GitHub Action metadata syntax: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+- GitHub Marketplace action publishing: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace

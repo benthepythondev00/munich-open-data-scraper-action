@@ -1,0 +1,50 @@
+name: Check Munich Open Data catalog
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+  push:
+    paths:
+      - ".github/workflows/munich-open-data.yml"
+
+jobs:
+  munich-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: munich-open-data-state.json
+          key: munich-state-${{ github.run_id }}
+          restore-keys: munich-state-
+      - name: Look up Munich Open Data datasets
+        id: munich
+        uses: benthepythondev00/munich-open-data-scraper-action@v1.0.0
+        with:
+          apify_token: ${{ secrets.APIFY_TOKEN }}
+          query: ""
+          max_results: "3"
+          tags: ""
+          organizations: ""
+          expect_names: ""
+          fail_on_missing: "false"
+          only_new: "true"
+          state_file: "munich-open-data-state.json"
+          output_path: "munich-open-data.json"
+          csv_path: "munich-open-data.csv"
+          digest_path: "munich-open-data-digest.txt"
+      - name: Print datasets
+        run: |
+          echo "Datasets: ${{ steps.munich.outputs.names }}"
+          echo "Tag: ${{ steps.munich.outputs.tags }}"
+          echo "Expectation gate: ${{ steps.munich.outputs.gate_ok }} (${{ steps.munich.outputs.gate_reason }})"
+          printf '%s\n' "${{ steps.munich.outputs.digest }}"
+      - name: Upload Munich Open Data files
+        uses: actions/upload-artifact@v4
+        with:
+          name: munich-open-data
+          path: |
+            munich-open-data.json
+            munich-open-data.csv
+            munich-open-data-digest.txt

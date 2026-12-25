@@ -1,0 +1,58 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://github.com/benthepythondev00#person",
+      "name": "benthepythondev",
+      "url": "https://github.com/benthepythondev00"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://github.com/benthepythondev00/munich-open-data-scraper-action#action",
+      "name": "Munich Open Data Scraper Action",
+      "description": "Composite GitHub Action and Python CLI that run the Munich Open Data Scraper Apify Actor, filter Munich Open Data catalog datasets by tag or organization, assert expected dataset names and save a digest with the license attribution.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "GitHub Actions (Linux, macOS, Windows)",
+      "url": "https://github.com/benthepythondev00/munich-open-data-scraper-action",
+      "codeRepository": "https://github.com/benthepythondev00/munich-open-data-scraper-action",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "sameAs": [
+        "https://apify.com/benthepythondev/munich-open-data-scraper"
+      ],
+      "author": {
+        "@id": "https://github.com/benthepythondev00#person"
+      },
+      "offers": {
+        "@id": "https://github.com/benthepythondev00/munich-open-data-scraper-action#offer"
+      }
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://github.com/benthepythondev00/munich-open-data-scraper-action#offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://github.com/benthepythondev00/munich-open-data-scraper-action/releases/tag/v1.0.0",
+      "description": "The GitHub Action is free under the MIT license. The linked Apify Actor charges pay-per-event prices of $0.00005 per run start plus $0.0025 per saved dataset row on the Apify Free plan, checked 2026-12-25.",
+      "seller": {
+        "@id": "https://github.com/benthepythondev00#person"
+      },
+      "itemOffered": {
+        "@id": "https://github.com/benthepythondev00/munich-open-data-scraper-action#action"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://github.com/benthepythondev00/munich-open-data-scraper-action#webpage",
+      "url": "https://github.com/benthepythondev00/munich-open-data-scraper-action",
+      "name": "Munich Open Data Scraper GitHub Action",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://github.com/benthepythondev00/munich-open-data-scraper-action",
+        "name": "Munich Open Data Scraper Action"
+      }
+    }
+  ]
+}

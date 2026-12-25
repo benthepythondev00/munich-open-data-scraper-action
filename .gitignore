@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.DS_Store
+munich-open-data.json
+munich-open-data.csv
+munich-open-data-digest.txt
+munich-open-data-state.json
+*.tmp

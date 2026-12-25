@@ -1,0 +1,30 @@
+Munich Open Data: 3 datasets
+
+Munich Open Data catalog datasets
+
+1. abfall_kompost_opendata (Abfall)
+   Anlagen zur Lagerung und Behandlung von Kompost, Biomüll und Erden (Opendata)
+   organization Referat für Klima- und Umweltschutz der Landeshauptstadt München
+   resource Metadaten (XML) | https://geoportal.muenchen.de/csw?service=CSW&request=GetRecordById&version=2.0.2&elementsetname=full&id=0e27105a-999a-47fd-a3cd-6faf48fdd6e9
+   dataset https://opendata.muenchen.de/dataset/abfall_kompost_opendata
+   description Das 2021 gegründete Referat für Klima- und Umweltschutz (RKU) übernimmt eine führende Rolle in allen Fragen des Klimaschutzes, der Klimaanpassung, des Umwelt- und Naturschutzes und der Nachhaltigkeit. https://muenchen.de/rku
+
+2. abfall_papier_opendata (Abfall)
+   Anlagen zur Lagerung und Behandlung von Altpapier (Opendata)
+   organization Referat für Klima- und Umweltschutz der Landeshauptstadt München
+   resource Metadaten (XML) | https://geoportal.muenchen.de/csw?service=CSW&request=GetRecordById&version=2.0.2&elementsetname=full&id=520c93ee-1626-42f8-b93f-759e2b757719
+   dataset https://opendata.muenchen.de/dataset/abfall_papier_opendata
+   description Das 2021 gegründete Referat für Klima- und Umweltschutz (RKU) übernimmt eine führende Rolle in allen Fragen des Klimaschutzes, der Klimaanpassung, des Umwelt- und Naturschutzes und der Nachhaltigkeit. https://muenchen.de/rku
+
+3. abfall_gewerbemisch_opendata (Abfall)
+   Anlagen zur Sortierung von Baustellen- und Gewerbemischabfällen (Opendata)
+   organization Referat für Klima- und Umweltschutz der Landeshauptstadt München
+   resource Metadaten (XML) | https://geoportal.muenchen.de/csw?service=CSW&request=GetRecordById&version=2.0.2&elementsetname=full&id=1684062b-b50c-4747-a947-e2b986cd6853
+   dataset https://opendata.muenchen.de/dataset/abfall_gewerbemisch_opendata
+   description Das 2021 gegründete Referat für Klima- und Umweltschutz (RKU) übernimmt eine führende Rolle in allen Fragen des Klimaschutzes, der Klimaanpassung, des Umwelt- und Naturschutzes und der Nachhaltigkeit. https://muenchen.de/rku
+
+Data source: https://apify.com/benthepythondev/munich-open-data-scraper
+
+Datenquelle: dl-de/by-2-0: Landeshauptstadt München – opendata.muenchen.de
+
+License: Datenlizenz Deutschland Namensnennung 2.0 (dl-de/by-2-0, https://www.govdata.de/dl-de/by-2-0) unless a dataset is marked otherwise; check the dataset page before redistribution.

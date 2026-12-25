@@ -1,0 +1,27 @@
+name: Release checks
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run release tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check action metadata and tag
+        run: |
+          test "${GITHUB_REF_NAME#v}" != "$GITHUB_REF_NAME"
+          test -f action.yml
+          test ! -f action.yaml
+          grep -q '^name: Munich Open Data Scraper Action$' action.yml
+          test -f scripts/run_munich_open_data.py
+          python3 -m compileall -q scripts tests
